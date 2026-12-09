@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotoPuck — your phone's best bits, on your handlebar</title>
+<meta name="description" content="MotoPuck is a round handlebar display for motorcycles: turn-by-turn navigation, calls, music, ride stats and a crash alert, while your phone stays in your pocket.">
+<meta property="og:title" content="MotoPuck — a round handlebar display for motorcycles">
+<meta property="og:description" content="Navigation, calls, music, ride stats and a crash alert on a round screen. Your phone stays in your pocket.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shreekarg123.github.io/">
+<meta property="og:image" content="https://shreekarg123.github.io/images/bike-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --bg:#0b0c0e; --card:#15171b; --line:#25282e; --text:#ececee; --muted:#9a9ca3; --accent:#ff7a1a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  section { padding:72px 0; border-top:1px solid var(--line); }
+  h1 { font-size:clamp(40px,7vw,68px); line-height:1.05; margin:0 0 16px; letter-spacing:-.02em; }
+  h2 { font-size:clamp(28px,4vw,38px); margin:0 0 12px; letter-spacing:-.01em; }
+  h3 { font-size:19px; margin:0 0 6px; }
+  p { margin:0 0 14px; }
+  .lead { font-size:20px; color:var(--muted); max-width:620px; }
+  .muted { color:var(--muted); }
+  .btn { display:inline-block; padding:12px 22px; border-radius:999px; background:var(--accent); color:#111; font-weight:600; text-decoration:none; margin:8px 10px 0 0; }
+  .btn.ghost { background:none; color:var(--text); border:1px solid var(--line); }
+
+  /* hero */
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; padding:96px 0 72px; }
+  .puck { width:min(380px,80vw); aspect-ratio:1; border-radius:50%; border:10px solid #1c1e22; outline:2px solid #33363d; margin:auto; overflow:hidden; box-shadow:0 0 80px rgba(255,122,26,.18); }
+  .puck img { width:100%; height:100%; object-fit:cover; display:block; }
+  .tag { display:inline-block; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+
+  /* features */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:18px; margin-top:32px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .card p { color:var(--muted); margin:0; font-size:16px; }
+  .note { font-size:14px; color:var(--muted); margin-top:10px !important; }
+  .group { margin-top:48px; }
+  .group:first-of-type { margin-top:24px; }
+  .group > h3 { font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+
+  /* photos */
+  figure { margin:0; }
+  figcaption { font-size:14px; color:var(--muted); margin-top:10px; }
+  .photos { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; margin-top:32px; }
+  .photos img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:16px; display:block; }
+
+  /* screens: real firmware renders, transparent outside the round panel */
+  .screens { display:flex; flex-wrap:wrap; justify-content:center; gap:36px 24px; margin-top:36px; text-align:center; }
+  .screens figure { width:186px; }
+  .screens img { width:100%; aspect-ratio:1; border-radius:50%; border:6px solid #1c1e22; outline:1px solid #33363d; display:block; }
+  .faces { display:flex; flex-wrap:wrap; justify-content:center; gap:18px; margin-top:44px; }
+  .faces img { width:150px; aspect-ratio:1; border-radius:50%; border:5px solid #1c1e22; outline:1px solid #33363d; display:block; }
+
+  /* status */
+  .status { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:32px; }
+  .status ul { margin:0; padding-left:18px; color:var(--muted); font-size:16px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; }
+
+  /* contact */
+  .contact { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  .contact ul { padding-left:18px; color:var(--muted); }
+  .links a { display:block; font-size:18px; margin-bottom:10px; }
+
+  footer { padding:40px 0 60px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+  footer p { margin-bottom:8px; }
+
+  @media (max-width:800px) { .hero, .contact, .status { grid-template-columns:1fr; } .hero { padding-top:56px; } }
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div>
+    <span class="tag">Handlebar display for motorcycles</span>
+    <h1>Your phone stays in your pocket.</h1>
+    <p class="lead">MotoPuck is a round screen for your handlebar. It shows your turns, your calls and your music, keeps track of your ride, and can call for help if you go down.</p>
+    <a class="btn" href="#features">See what it does</a>
+    <a class="btn ghost" href="#contact">Work with me</a>
+  </div>
+  <figure class="puck"><img src="images/screens/map.png" alt="MotoPuck's 3D map: turn right in 180 metres onto 12th Main Road, 9 minutes and 2.4 km to go"></figure>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Why I built it</h2>
+    <p class="lead">A phone on the handlebar takes a beating. Vibration wears out its camera, the sun cooks it, rain gets in, and it's hard to read. Dedicated motorcycle navigators cost a lot and do less than the phone already in your pocket. MotoPuck lets the phone do the work and puts only what you need on a small, bright, round screen you can read at a glance.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>On the bike</h2>
+    <p class="muted">The prototype on my motorcycle: a 1.75-inch round screen in a 3D-printed case on a handlebar clamp, powered from the bike.</p>
+    <div class="photos">
+      <figure><img src="images/bike-front.jpg" alt="MotoPuck in its round case, clamped to a motorcycle handlebar" loading="lazy"></figure>
+      <figure><img src="images/bike-angle.jpg" alt="MotoPuck on the handlebar in front of the windscreen" loading="lazy"></figure>
+      <figure><img src="images/bike-cockpit.jpg" alt="The rider's view: MotoPuck beside the bike's own instrument" loading="lazy"></figure>
+      <figure><img src="images/bike-side.jpg" alt="Side view of MotoPuck on its handlebar mount" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>The screens</h2>
+    <p class="muted">These aren't mock-ups. Every image below was drawn by MotoPuck's own software, run on a computer with sample data: a real street map, a made-up call and a made-up ride.</p>
+    <div class="screens">
+      <figure><img src="images/screens/map.png" alt="3D map with the next turn, distance, street and arrival time" loading="lazy"><figcaption>Navigation on the 3D map</figcaption></figure>
+      <figure><img src="images/screens/turn-card.png" alt="Large turn arrow with distance and street name" loading="lazy"><figcaption>The big turn card</figcaption></figure>
+      <figure><img src="images/screens/call.png" alt="Incoming call with reject, silence, answer and quick reply" loading="lazy"><figcaption>Incoming call</figcaption></figure>
+      <figure><img src="images/screens/in-call.png" alt="Call in progress with a timer and an end button" loading="lazy"><figcaption>In a call</figcaption></figure>
+      <figure><img src="images/screens/music.png" alt="Music controls: play, pause, skip and volume" loading="lazy"><figcaption>Music</figcaption></figure>
+      <figure><img src="images/screens/sos.png" alt="Crash detected, 38 seconds left, double-tap to cancel" loading="lazy"><figcaption>Crash alert countdown</figcaption></figure>
+      <figure><img src="images/screens/ride.png" alt="Last ride: 42.6 km, lean 36 and 39 degrees, 64 corners, 1.31 g, smoothness 82" loading="lazy"><figcaption>Last ride</figcaption></figure>
+      <figure><img src="images/screens/trip.png" alt="Trip computer: distance, average and top speed, moving time" loading="lazy"><figcaption>Trip computer</figcaption></figure>
+      <figure><img src="images/screens/pairing.png" alt="Pairing code to match on the phone" loading="lazy"><figcaption>Secure pairing</figcaption></figure>
+    </div>
+    <div class="faces">
+      <img src="images/screens/home.png" alt="Classic home face" loading="lazy">
+      <img src="images/screens/face-sevenseg.png" alt="Seven-segment home face" loading="lazy">
+      <img src="images/screens/face-lcd.png" alt="LCD home face" loading="lazy">
+      <img src="images/screens/face-phosphor.png" alt="Phosphor home face" loading="lazy">
+      <img src="images/screens/face-dial.png" alt="Dial home face" loading="lazy">
+    </div>
+    <p class="muted" style="text-align:center; margin-top:12px">Five home faces, picked in the app</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="muted">Everything below runs on a working prototype I ride every day. The <a href="#status">status</a> section says which features are still being tested.</p>
+
+    <div class="group">
+      <h3>Navigation</h3>
+      <div class="grid">
+        <div class="card"><h3>Turn by turn on a 3D map</h3><p>Your next turn, the distance to it, the street name and your arrival time, over a tilted map that turns with you. It zooms out as you speed up, and flags flyovers so you don't take the wrong ramp.</p></div>
+        <div class="card"><h3>Works with the app you already use</h3><p>Navigate in Google Maps, Waze or OsmAnd as usual, and the turns show up on the puck. You don't need a new app or a new habit.</p></div>
+        <div class="card"><h3>Or plan the route on MotoPuck</h3><p>Share a place, a map link or an address to MotoPuck. It plans a two-wheeler route, re-routes when you go off course and tells you when you've arrived.</p></div>
+        <div class="card"><h3>Take me home</h3><p>Hold the bottom button and it starts a route to your home.</p></div>
+        <div class="card"><h3>Mark this spot</h3><p>One press saves where you are: a great view, a good chai stall, where you parked. It also remembers where you last left the bike.</p></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Calls and music</h3>
+      <div class="grid">
+        <div class="card"><h3>See who's calling</h3><p>Answer, reject or silence a call, or send one of your quick-reply texts. An in-call timer shows how long you've been talking. Audio stays in your helmet headset.</p></div>
+        <div class="card"><h3>Call waiting</h3><p>When a second call comes in, you can hold and answer, swap between calls, or merge them, all from the handlebar.</p></div>
+        <div class="card"><h3>Music controls</h3><p>See the track that's playing. Play, pause and skip with the buttons. It works with any music app.</p></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Safety</h3>
+      <div class="grid">
+        <div class="card"><h3>Crash alert</h3><p>If MotoPuck detects a crash or the bike going down, it starts a 45-second countdown. If you don't cancel it, your phone texts your location to up to three emergency contacts. A small backup battery keeps it running if the crash cuts the bike's power.</p><p class="note">Patent pending. Experimental: it has not been tested in real crashes, so don't rely on it as your only safety net.</p></div>
+        <div class="card"><h3>Crash log</h3><p>Every alert is recorded with a timeline of what happened, which you can view and export from the app.</p></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Your ride</h3>
+      <div class="grid">
+        <div class="card"><h3>Ride stats</h3><p>Maximum lean angle, corners taken, peak g-force and a smoothness score for every ride, plus your bests.</p></div>
+        <div class="card"><h3>Trip computer</h3><p>Distance, average and top speed, moving time and a lifetime odometer.</p></div>
+        <div class="card"><h3>Home screen</h3><p>The time and weather at a glance, on one of five watch faces you pick in the app.</p></div>
+        <div class="card"><h3>A few surprises</h3><p>MotoPuck notices a few special moments on its own. You'll find them.</p></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Everyday</h3>
+      <div class="grid">
+        <div class="card"><h3>Made for gloves</h3><p>Two big buttons: the top one says yes and the bottom one says no. Touch and swipe also work.</p></div>
+        <div class="card"><h3>Private by design</h3><p>No account, no cloud, no tracking. The puck itself never connects to the internet, and your rides stay on your phone.</p></div>
+        <div class="card"><h3>Secure pairing</h3><p>You confirm a code on both screens when you pair, so a stranger can't connect to your puck.</p></div>
+        <div class="card"><h3>Keeps itself up to date</h3><p>The app and the display update themselves over the air.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <h2>Where it's at</h2>
+    <p class="muted">MotoPuck is a working prototype, not a product you can buy yet. It needs an Android phone (Android 12 or newer).</p>
+    <div class="status">
+      <div class="card"><h3><span class="dot" style="background:#3ccf6e"></span>Ridden every day</h3><ul><li>Navigation and the 3D map</li><li>Calls and music</li><li>Clock and weather</li><li>Secure pairing</li><li>Updates over the air</li></ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>Being tested</h3><ul><li>Crash alert</li><li>Call waiting</li><li>Backup battery</li></ul></div>
+      <div class="card"><h3><span class="dot" style="background:#6b8cff"></span>Coming next</h3><ul><li>iPhone app</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Work with me</h2>
+      <p class="lead">I'm building MotoPuck and looking for people who want to take it further.</p>
+      <ul>
+        <li>Manufacturing and enclosure partners</li>
+        <li>Motorcycle brands, dealers and accessory makers</li>
+        <li>Riders who want to test a unit</li>
+        <li>Developers, especially iOS</li>
+      </ul>
+    </div>
+    <div class="links">
+      <h3>Shreekar G, Bangalore</h3>
+      <a href="mailto:shreekarg123@gmail.com?subject=MotoPuck">shreekarg123@gmail.com</a>
+      <a href="https://github.com/shreekarg123/motopuck-releases">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>MotoPuck is a DIY prototype, not a certified safety device. Ride carefully and keep your eyes on the road.</p>
+    <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Google Maps is a trademark of Google LLC, and Waze is a trademark of Waze Mobile Ltd. MotoPuck is not affiliated with or endorsed by either.</p>
+    <p>© 2026 Shreekar G. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
